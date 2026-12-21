@@ -1,0 +1,6 @@
+{
+  "name": "Peminjaman Tempat • Fakultas Hukum UHB",
+  "description": "Sistem reservasi ruang dan aula Fakultas Hukum Universitas Harapan Bangsa dengan kalender ketersediaan, cek status kode pengajuan, serta panel admin berbasis email dan kata sandi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

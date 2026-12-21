@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peminjaman Tempat • Fakultas Hukum UHB</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+<meta name="claude:search" content="Aplikasi peminjaman ruang dan aula untuk Fakultas Hukum Universitas Harapan Bangsa. Kalender menunjukkan tanggal kosong, tanggal merah, dan tanggal terisi; pengguna umum mengajukan peminjaman dan mengecek status dengan kode, admin menyetujui, memproses, atau menolak serta membuka atau menutup tanggal. Mirip sistem reservasi ruang kampus.">
+<style>
+:root{--bg:#F5F6FA;--card:#fff;--ink:#17223B;--mut:#667089;--navy:#12284C;--gold:#B8903A;--line:#E2E6F0;--red:#FBE0DE;--redt:#B3261E;--grey:#E7E8EC;--pend:#FFF0C7;--bkd:#E3D9F8;--free:#E6F5EC;--sel:#12284C;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1426;--card:#131D36;--ink:#E8ECF6;--mut:#98A3BF;--navy:#2A4C8F;--line:#243157;--red:#4A1F25;--redt:#FFB4AB;--grey:#262E45;--pend:#4A3E17;--bkd:#3A2F63;--free:#173B2B;--sel:#B8903A}}
+:root[data-theme="dark"]{--bg:#0C1426;--card:#131D36;--ink:#E8ECF6;--mut:#98A3BF;--navy:#2A4C8F;--line:#243157;--red:#4A1F25;--redt:#FFB4AB;--grey:#262E45;--pend:#4A3E17;--bkd:#3A2F63;--free:#173B2B;--sel:#B8903A}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 60px}
+header{background:var(--navy);color:#fff;border-radius:20px;padding:18px 20px;border-bottom:4px solid var(--gold)}
+header h1{margin:0;font-size:20px}header p{margin:4px 0 0;font-size:13px;opacity:.9}
+#tabs{display:flex;gap:6px;margin:14px 0}#tabs button{flex:1;padding:11px 6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-weight:700;cursor:pointer}
+#tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+h3{font-size:15px;margin:18px 0 8px}.mut{color:var(--mut);font-size:13px;margin:4px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;border-radius:99px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.mn{display:flex;align-items:center;justify-content:space-between;margin:12px 0 8px}.mn b{font-size:17px}
+.mn button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}.mn button:disabled{opacity:.35}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal i{font-style:normal;text-align:center;font-size:11px;font-weight:700;color:var(--mut)}.cal i:last-child{color:var(--redt)}
+.d{aspect-ratio:1;border:2px solid transparent;border-radius:12px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;padding:0}
+.d:disabled{cursor:not-allowed}.d.free{background:var(--free)}.d.red{background:var(--red);color:var(--redt)}.d.blk{background:var(--grey);color:var(--mut)}
+.d.pend{background:var(--pend)}.d.booked{background:var(--bkd)}.d.past{background:none;color:var(--mut);opacity:.45}.d.sel{border-color:var(--sel)}
+.lg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mut);margin:12px 0}.lg span{display:inline-flex;align-items:center;gap:5px}.lg b{width:14px;height:14px;border-radius:5px;display:inline-block}
+.wl{margin:0;padding-left:18px;font-size:13px}.wl li{margin:3px 0}
+input,select{width:100%;padding:12px;margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+label{display:block;font-size:12px;color:var(--mut)}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn,.sb{border:0;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;padding:12px 14px;background:var(--navy);color:#fff}.btn{width:100%}
+.sb{padding:9px 12px;font-size:13px;margin:4px 6px 0 0}.sb.ok{background:#1E7A4C}.sb.no{background:#B3261E}.sb.ln{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.bdg{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;background:var(--pend)}.bdg.Disetujui{background:var(--free)}.bdg.Ditolak{background:var(--red);color:var(--redt)}.bdg.Diproses{background:var(--bkd)}
+.code{font-size:22px;font-weight:800;letter-spacing:2px;color:var(--gold)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#17223B;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90%;text-align:center;z-index:9}#toast.on{opacity:1}
+.demo{background:var(--pend);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:10px}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(700px 320px at 100% -5%,rgba(184,144,58,.2),transparent),radial-gradient(600px 400px at -10% 0,rgba(42,76,143,.18),transparent),var(--bg);background-attachment:fixed}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+header{background:linear-gradient(135deg,#0E2142,#2A5BB0);position:relative;overflow:hidden;box-shadow:0 18px 36px -20px rgba(18,40,76,.8)}header::after{content:"⚖️";position:absolute;right:-4px;top:-16px;font-size:100px;opacity:.13}header h1{font-size:22px;font-weight:800}
+#tabs{background:var(--card);padding:5px;border-radius:18px;border:1px solid var(--line);box-shadow:0 8px 20px -16px rgba(18,40,76,.6)}#tabs button{border:0;background:none;color:var(--mut);border-radius:13px}#tabs button.on{background:linear-gradient(135deg,var(--navy),#2A5BB0);color:#fff;box-shadow:0 8px 16px -8px rgba(42,91,176,.8)}
+#app{animation:up .35s ease}.card{border-radius:20px;box-shadow:0 12px 26px -22px rgba(18,40,76,.6)}
+h3{display:flex;align-items:center;gap:8px}h3::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--gold)}
+.btn{background:linear-gradient(135deg,var(--navy),#2A5BB0);box-shadow:0 10px 20px -12px rgba(42,91,176,.9)}.chip{transition:.15s}.chip:hover{border-color:var(--gold)}
+.d{transition:transform .12s;box-shadow:0 2px 0 rgba(0,0,0,.04)}.d:not(:disabled):hover{transform:translateY(-2px) scale(1.06)}.d.sel{box-shadow:0 0 0 3px rgba(184,144,58,.45)}
+#splash{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;color:#fff;padding:24px;background:radial-gradient(circle at 50% 30%,#2A5BB0 0%,#12284C 55%,#0A1630 100%);transition:opacity .5s,visibility .5s}#splash.off{opacity:0;visibility:hidden}
+.sp-in{max-width:360px}.sp-logo{font-size:64px;width:120px;height:120px;border-radius:34px;margin:0 auto 18px;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1.5px solid var(--gold);animation:pop .8s cubic-bezier(.2,.8,.2,1)}
+#splash h1{margin:0;font-size:30px;font-weight:800}#splash p{margin:6px 0 20px;opacity:.9;line-height:1.5}#splash ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:8px;text-align:left}#splash li{background:rgba(255,255,255,.09);border-radius:14px;padding:11px 14px;font-weight:600;animation:up .6s both}#splash li:nth-child(2){animation-delay:.15s}#splash li:nth-child(3){animation-delay:.3s}
+.sp-btn{width:100%;border:0;border-radius:16px;padding:15px;font:inherit;font-weight:800;font-size:16px;background:var(--gold);color:#1b1305;cursor:pointer;box-shadow:0 14px 28px -14px rgba(184,144,58,.9)}
+.ill{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 16px;margin-bottom:6px;animation:up .4s}.ill svg{width:96px;flex:none}.ill b{display:block;font-size:17px}.ill span{color:var(--mut);font-size:13px}
+.d.part{background:linear-gradient(135deg,var(--free) 50%,var(--bkd) 50%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>⚖️ Peminjaman Tempat</h1><p>Fakultas Hukum • Universitas Harapan Bangsa</p></header>
+<div id="tabs"></div>
+<div id="app"></div>
+<p class="mut">Tanggal merah mengikuti SKB 3 Menteri. Admin dapat membuka atau menutup tanggal tertentu.</p>
+</div>
+<div id="splash"><div class="sp-in"><div class="sp-logo">⚖️</div><h1>Peminjaman Tempat</h1><p>Fakultas Hukum<br>Universitas Harapan Bangsa</p><ul><li>📅 Lihat tanggal yang masih kosong</li><li>📝 Ajukan peminjaman ruang</li><li>🔎 Pantau status dengan kode</li></ul><button class="sp-btn" data-a="go">Mulai</button></div></div>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEF={0:'Aula Fakultas Hukum',1:'Ruang Sidang (Moot Court)',2:'Ruang Seminar',3:'Ruang Kelas Besar'};let R={},AD={},NM={},SR=[],me=null,isEd=false;
+const RM=()=>({...DEF,...Object.fromEntries(Object.entries(R).map(([k,o])=>[k,o.n]))}),VN=new Proxy({},{get:(t,k)=>RM()[k]});
+const roomsUI=()=>`<h3>Kelola ruang</h3><div class="card"><input id="rn" placeholder="Nama ruang baru (mis. Ruang Diskusi Lt. 2)"><button class="sb" data-a="addroom">Tambah ruang</button>${Object.entries(R).map(([k,o])=>`<p style="margin:10px 0 0">${E(o.n)} <button class="sb no" data-a="delroom" data-v="${E(k)}">Hapus</button></p>`).join('')}</div>`;
+const adminsUI=()=>`<h3>Kelola admin</h3><div class="card"><p class="mut" style="margin-top:0">Cari nama pengguna, lalu jadikan admin.</p><input id="aq" placeholder="Cari nama"><button class="sb" data-a="srch">Cari</button>${SR.map(h=>`<p style="margin:10px 0 0">${E(h.name)} <button class="sb ok" data-a="addadm" data-v="${E(h.id)}">Jadikan admin</button></p>`).join('')}<h3>Admin tambahan</h3>${Object.keys(AD).map(k=>`<p style="margin:6px 0">${E(NM[k]||'Admin')} <button class="sb no" data-a="rmadm" data-v="${E(k)}">Cabut</button></p>`).join('')||'<p class="mut">Belum ada.</p>'}</div>`;
+const MN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const H={};('2026-01-01 Tahun Baru 2026|2026-01-16 Isra Mikraj|2026-02-16 Cuti bersama Imlek|2026-02-17 Tahun Baru Imlek|2026-03-18 Cuti bersama Nyepi|2026-03-19 Hari Raya Nyepi|2026-03-20 Cuti bersama Idulfitri|2026-03-21 Idulfitri|2026-03-22 Idulfitri|2026-03-23 Cuti bersama Idulfitri|2026-03-24 Cuti bersama Idulfitri|2026-04-03 Wafat Isa Almasih|2026-04-05 Paskah|2026-05-01 Hari Buruh|2026-05-14 Kenaikan Isa Almasih|2026-05-15 Cuti bersama Kenaikan Isa Almasih|2026-05-27 Iduladha|2026-05-28 Cuti bersama Iduladha|2026-05-31 Hari Raya Waisak|2026-06-01 Hari Lahir Pancasila|2026-06-16 Tahun Baru Islam|2026-08-17 Hari Kemerdekaan RI|2026-08-25 Maulid Nabi|2026-12-24 Cuti bersama Natal|2026-12-25 Hari Raya Natal|2027-01-01 Tahun Baru 2027|2027-01-05 Isra Mikraj|2027-02-06 Tahun Baru Imlek|2027-03-08 Libur nasional|2027-03-09 Cuti bersama|2027-03-10 Idulfitri|2027-03-11 Idulfitri|2027-03-12 Cuti bersama|2027-03-15 Cuti bersama|2027-03-25 Cuti bersama|2027-03-26 Wafat Isa Almasih|2027-03-28 Paskah').split('|').forEach(x=>H[x.slice(0,10)]=x.slice(11));
+const pad=n=>String(n).padStart(2,'0'),iso=(a,b,c)=>a+'-'+pad(b+1)+'-'+pad(c),fd=d=>{const p=d.split('-');return +p[2]+' '+MN[p[1]-1]+' '+p[0]};
+const N=new Date(),TODAY=iso(N.getFullYear(),N.getMonth(),N.getDate());
+let tab='cal',v='0',y=N.getFullYear(),m=N.getMonth(),sel=null,asel=null,flt='Semua',ck='',last=null,B={},D={},L={},db=null,adm=false,dirty=0,demo=false;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2800);return false}
+function info(vi,d){const b=L[vi+'_'+d];
+ if(d<TODAY)return{t:'past',why:'Tanggal sudah lewat'};
+ if(b&&b.open===false)return{t:'blk',why:b.why||'Ditutup oleh admin'};
+ if(!(b&&b.open)){if(H[d])return{t:'red',why:H[d]};if(new Date(d+'T00:00').getDay()===0)return{t:'red',why:'Hari Minggu'}}
+ const k=Object.values(B).filter(x=>x.v==vi&&x.d===d),a=k.filter(x=>x.st==='Disetujui'),tm=a.map(x=>x.s+'–'+x.e).join(', ');
+ if(a.length&&SS.slice(0,3).every(s=>a.some(x=>x.s<s[2]&&s[1]<x.e)))return{t:'booked',why:'Penuh: '+tm};if(a.length)return{t:'part',why:'Terisi pukul '+tm+'; jam lain masih bisa'};
+ if(k.some(x=>x.st==='Menunggu'||x.st==='Diproses'))return{t:'pend',why:'Ada pengajuan yang sedang diproses; jam lain masih bisa'};
+ return{t:'free',why:'Kosong'}}
+const vch=()=>`<div class="chips">${Object.entries(RM()).map(([i,n])=>`<button class="chip ${i==v?'on':''}" data-a="ven" data-v="${i}">${E(n)}</button>`).join('')}</div>`;
+const nav=()=>`<div class="mn"><button data-a="pm" data-v="-1" aria-label="Bulan sebelumnya" ${y*12+m<=N.getFullYear()*12+N.getMonth()?'disabled':''}>‹</button><b>${MN[m]} ${y}</b><button data-a="pm" data-v="1" aria-label="Bulan berikutnya" ${y*12+m>=N.getFullYear()*12+N.getMonth()+24?'disabled':''}>›</button></div>`;
+function cal(a){const lead=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();let h='<div class="cal">'+['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(x=>`<i>${x}</i>`).join('')+'<span></span>'.repeat(lead);
+ for(let d=1;d<=n;d++){const ds=iso(y,m,d),i=info(v,ds),ok=a?i.t!=='past':['free','part','pend'].includes(i.t),cur=(a?asel:sel)===ds;h+=`<button class="d ${i.t}${cur?' sel':''}" ${ok?'':'disabled'} data-a="${a?'asel':'pick'}" data-v="${ds}" title="${E(i.why)}" aria-label="${d} ${MN[m]}: ${E(i.why)}">${d}</button>`}
+ return h+'</div>'}
+const legend=()=>`<div class="lg"><span><b style="background:var(--free)"></b>Kosong</span><span><b style="background:var(--red)"></b>Tanggal merah / libur</span><span><b style="background:var(--pend)"></b>Diproses</span><span><b style="background:linear-gradient(135deg,var(--free) 50%,var(--bkd) 50%)"></b>Sebagian terisi</span><span><b style="background:var(--bkd)"></b>Penuh</span><span><b style="background:var(--grey)"></b>Ditutup</span></div>`;
+function why(){const n=new Date(y,m+1,0).getDate(),r=[];for(let d=1;d<=n;d++){const i=info(v,iso(y,m,d));if(['past','free'].includes(i.t)||i.why==='Hari Minggu')continue;r.push(`<li><b>${d} ${MN[m].slice(0,3)}</b>: ${E(i.why)}</li>`)}return r.length?`<h3>Keterangan tanggal bulan ini</h3><ul class="wl">${r.join('')}</ul>`:''}
+const SS=[['Pagi','08:00','12:00'],['Siang','13:00','17:00'],['Malam','18:00','21:00'],['Sepanjang hari','08:00','17:00']];
+const IL={cal:'<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="14" y="14" width="92" height="68" rx="12" fill="#fff" stroke="#12284C" stroke-width="3"/><rect x="14" y="14" width="92" height="20" rx="12" fill="#2A5BB0"/><rect x="30" y="6" width="6" height="16" rx="3" fill="#B8903A"/><rect x="84" y="6" width="6" height="16" rx="3" fill="#B8903A"/><g fill="#CFE8DA"><rect x="26" y="44" width="14" height="12" rx="3"/><rect x="48" y="44" width="14" height="12" rx="3"/><rect x="26" y="62" width="14" height="12" rx="3"/></g><rect x="70" y="44" width="14" height="12" rx="3" fill="#F6C6C2"/><circle cx="88" cy="66" r="13" fill="#B8903A"/><path d="M81 66l5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',st:'<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="22" y="8" width="58" height="74" rx="8" fill="#fff" stroke="#12284C" stroke-width="3"/><path d="M33 26h36M33 38h36M33 50h20" stroke="#9AA6C4" stroke-width="3" stroke-linecap="round"/><circle cx="80" cy="56" r="17" fill="#DCE8FF" stroke="#B8903A" stroke-width="5"/><path d="M92 69l14 14" stroke="#B8903A" stroke-width="7" stroke-linecap="round"/><path d="M72 56l6 6 10-12" stroke="#1E7A4C" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',ad:'<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M60 8L16 30h88z" fill="#2A5BB0"/><g fill="#fff" stroke="#12284C" stroke-width="3"><rect x="22" y="34" width="10" height="36" rx="3"/><rect x="45" y="34" width="10" height="36" rx="3"/><rect x="68" y="34" width="10" height="36" rx="3"/><rect x="91" y="34" width="10" height="36" rx="3"/></g><rect x="12" y="72" width="96" height="10" rx="4" fill="#B8903A"/><circle cx="60" cy="22" r="4" fill="#B8903A"/></svg>'};
+const ill=(k,t,s)=>`<div class="ill">${IL[k]}<div><b>${t}</b><span>${s}</span></div></div>`;
+const ses=()=>{const a=sel?Object.values(B).filter(x=>x.v==v&&x.d===sel&&x.st==='Disetujui'):[];return SS.map(s=>({n:s[0],s:s[1],e:s[2],bad:a.some(x=>x.s<s[2]&&s[1]<x.e)}))};
+const timesUI=()=>{const q=ses(),f=q.find(x=>!x.bad)||q[0],tk=Object.values(B).filter(x=>x.v==v&&x.d===sel&&x.st!=='Ditolak').sort((a,b)=>a.s<b.s?-1:1);return (tk.length?`<p class="mut">Sudah ada di tanggal ini: ${tk.map(x=>`${x.s}–${x.e} (${x.st})`).join(', ')}</p>`:'')+`<label>Sesi<select id="fss">${q.map((x,i)=>`<option value="${i}" ${x.bad?'disabled':''} ${x===f?'selected':''}>${x.n} (${x.s}–${x.e})${x.bad?' • terisi':''}</option>`).join('')}<option value="c">Atur sendiri</option></select></label><div class="two"><label>Mulai<input id="fs" type="time" value="${f.s}"></label><label>Selesai<input id="fe" type="time" value="${f.e}"></label></div>`};
+const form=()=>sel?`<div class="card"><h3 style="margin-top:0">Ajukan peminjaman</h3><p class="mut">${E(VN[v])} • ${fd(sel)}</p><input id="fn" placeholder="Nama lengkap" autocomplete="name"><input id="fo" placeholder="Instansi / organisasi / UKM"><input id="fp" type="tel" placeholder="No. HP / WhatsApp" autocomplete="tel"><input id="fk" placeholder="Nama kegiatan">${timesUI()}<button class="btn" data-a="send">Kirim pengajuan</button></div>`:'';
+const pCal=()=>ill('cal','Pilih tanggal kosong','Ketuk tanggal hijau, lalu pilih sesi jam')+`<h3 style="margin-top:4px">Pilih tempat</h3>${vch()}${nav()}${cal(0)}${legend()}${sel?'':'<p class="mut">Ketuk tanggal yang kosong (hijau) untuk mengajukan.</p>'}${form()}${why()}`;
+function pSt(){const b=B[ck||last];let r='';
+ if(ck){r=b?`<div class="card"><span class="bdg ${b.st}">${b.st}</span><h3>${E(VN[b.v])}</h3><p class="mut">${fd(b.d)} • ${b.s}–${b.e}</p><p>${{Menunggu:'Pengajuan diterima dan menunggu diproses admin.',Diproses:'Pengajuan sedang diproses admin.',Disetujui:'Peminjaman disetujui. Silakan gunakan tempat sesuai jadwal.',Ditolak:'Maaf, pengajuan belum dapat disetujui.'}[b.st]||''}</p>${b.note?`<p><b>Catatan admin:</b> ${E(b.note)}</p>`:''}</div>`:'<div class="card">Kode tidak ditemukan. Periksa kembali penulisannya.</div>'}
+ return ill('st','Cek status pengajuan','Masukkan kode untuk melihat perkembangannya')+`${last?`<div class="card"><p class="mut" style="margin:0">Pengajuan terkirim. Simpan kode ini:</p><div class="code">${E(last)}</div></div>`:''}<h3>Cek status pengajuan</h3><input id="cq" placeholder="Masukkan kode, mis. FH-ABC123" value="${E(ck||last||'')}" autocapitalize="characters"><button class="btn" data-a="cek">Cek status</button>${r}`}
+function pAd(){const ids=Object.keys(B).filter(k=>flt==='Semua'||B[k].st===flt).sort((a,b)=>B[b].ts-B[a].ts),x=asel?info(v,asel):null,bo=asel&&L[v+'_'+asel];
+ const panel=asel?`<div class="card"><b>${fd(asel)} • ${E(VN[v])}</b><p class="mut">Status: ${E(x.why)}</p>${(x.t==='red'||x.t==='blk')?`<button class="sb ok" data-a="open">Buka tanggal ini</button>`:`<input id="ar" placeholder="Alasan penutupan (mis. dipakai acara dekanat)"><button class="sb no" data-a="close">Tutup tanggal ini</button>`}${bo?`<button class="sb ln" data-a="reset">Kembalikan ke bawaan</button>`:''}</div>`:'<p class="mut">Ketuk tanggal untuk membuka atau menutupnya.</p>';
+ return ill('ad','Panel admin','Atur tanggal, ruang, dan permohonan')+`<h3 style="margin-top:4px">Atur tanggal</h3>${vch()}${nav()}${cal(1)}${legend()}${panel}<h3>Permohonan masuk</h3>${`<div class="chips">${['Semua','Menunggu','Diproses','Disetujui','Ditolak'].map(f=>`<button class="chip ${f===flt?'on':''}" data-a="flt" data-v="${f}">${f}</button>`).join('')}</div>`}`+(ids.map(k=>{const b=B[k],p=D[k]||{};return `<div class="card"><span class="bdg ${b.st}">${b.st}</span> <b>${E(k)}</b><p style="margin:6px 0 2px"><b>${E(VN[b.v])}</b> • ${fd(b.d)} • ${b.s}–${b.e}</p><p class="mut" style="margin:2px 0">${E(p.k||'')}<br>${E(p.n||'')} • ${E(p.o||'')} • ${E(p.p||'')}</p><input id="nt_${k}" placeholder="Catatan untuk pemohon (wajib jika ditolak)" value="${E(b.note)}"><button class="sb ln" data-a="set" data-v="${k}|Diproses">Proses</button><button class="sb ok" data-a="set" data-v="${k}|Disetujui">Setujui</button><button class="sb no" data-a="set" data-v="${k}|Ditolak">Tolak</button></div>`}).join('')||'<p class="mut">Belum ada permohonan.</p>')+roomsUI()+adminsUI()}
+function render(){const f={};['fn','fo','fp','fk','fss','fs','fe','cq','ar'].forEach(i=>{const e=$('#'+i);if(e)f[i]=e.value});const nt={};document.querySelectorAll('[id^=nt_]').forEach(e=>nt[e.id]=e.value);
+ const pn=Object.values(B).filter(b=>b.st==='Menunggu').length,t=[['cal','Kalender'],['st','Cek Status']];if(adm)t.push(['ad','Admin'+(pn?' ('+pn+')':'')]);
+ $('#tabs').innerHTML=t.map(x=>`<button class="${tab===x[0]?'on':''}" data-a="tab" data-v="${x[0]}">${x[1]}</button>`).join('');
+ $('#app').innerHTML=(demo?'<div class="demo">Mode demo: data belum tersimpan bersama dan hilang saat halaman dimuat ulang.</div>':'')+(tab==='cal'?pCal():tab==='st'?pSt():pAd());
+ for(const i in f){const e=$('#'+i);if(e&&(!e.value||(render.ls===sel&&['fs','fe','fss'].includes(i))))e.value=f[i]}render.ls=sel;for(const i in nt){const e=document.getElementById(i);if(e)e.value=nt[i]}dirty=0}
+function rr(){const a=document.activeElement;if(a&&/INPUT/.test(a.tagName)&&$('#app').contains(a)){dirty=1;return}render()}
+document.addEventListener('focusout',()=>{if(dirty)setTimeout(rr,150)});
+document.addEventListener('change',e=>{if(e.target.id==='fss'&&e.target.value!=='c'){const s=SS[+e.target.value];$('#fs').value=s[1];$('#fe').value=s[2]}});
+async function put(c,id,d){if(db)await db.doc(c+'/'+id).set(d);else{({bookings:B,details:D,blocks:L,rooms:R,admins:AD})[c][id]=d}}
+async function upd(c,id,d){if(db)await db.doc(c+'/'+id).update(d);else{const o=({bookings:B,details:D,blocks:L,rooms:R,admins:AD})[c];o[id]={...o[id],...d}}}
+async function del(c,id){if(db)await db.doc(c+'/'+id).delete();else delete ({blocks:L,rooms:R,admins:AD})[c][id]}
+const A={
+ go(){$('#splash').classList.add('off')},tab(x){tab=x},ven(x){v=x;sel=null;asel=null},pm(x){m+=+x;if(m>11){m=0;y++}if(m<0){m=11;y--}},pick(x){sel=x},asel(x){asel=x},flt(x){flt=x},
+ cek(){ck=$('#cq').value.trim().toUpperCase();last=null},
+ async send(){const g=i=>$('#'+i).value.trim(),n=g('fn'),o=g('fo'),p=g('fp'),k=g('fk'),s=g('fs'),e=g('fe');
+  if(!n||!o||!p||!k||!s||!e)return toast('Lengkapi semua isian dulu.');if(e<=s)return toast('Jam selesai harus setelah jam mulai.');
+  if(!['free','part','pend'].includes(info(v,sel).t)){sel=null;return toast('Tanggal ini baru saja tidak tersedia.')}
+  if(Object.values(B).some(x=>x.v==v&&x.d===sel&&x.st==='Disetujui'&&x.s<e&&s<x.e))return toast('Jam itu sudah terisi. Pilih jam lain.');
+  const id='FH-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');
+  try{await put('bookings',id,{v,d:sel,s,e,st:'Menunggu',note:'',ts:Date.now()});await put('details',id,{n,o,p,k})}catch(x){return toast('Gagal mengirim. Coba lagi.')}
+  last=id;ck='';sel=null;tab='st';toast('Pengajuan terkirim')},
+ async set(x){const[id,s]=x.split('|'),note=($('#nt_'+id)||{value:''}).value.trim(),b=B[id];
+  if(s==='Ditolak'&&!note)return toast('Isi alasan penolakan di kolom catatan.');
+  if(s==='Disetujui'&&Object.entries(B).some(([k,o])=>k!==id&&o.v==b.v&&o.d===b.d&&o.st==='Disetujui'&&o.s<b.e&&b.s<o.e))return toast('Jam ini bentrok dengan peminjaman yang sudah disetujui.');
+  try{await upd('bookings',id,{st:s,note})}catch(e){return toast('Gagal menyimpan.')}toast('Status: '+s)},
+ async close(){const w=$('#ar').value.trim();if(!w)return toast('Isi alasan penutupan dulu.');try{await put('blocks',v+'_'+asel,{open:false,why:w})}catch(e){return toast('Gagal menyimpan.')}toast('Tanggal ditutup')},
+ async open(){try{await put('blocks',v+'_'+asel,{open:true})}catch(e){return toast('Gagal menyimpan.')}toast('Tanggal dibuka')},
+ async reset(){try{await del('blocks',v+'_'+asel)}catch(e){return toast('Gagal menyimpan.')}toast('Dikembalikan ke bawaan')},
+ async addroom(){const n=$('#rn').value.trim();if(!n)return toast('Isi nama ruang dulu.');try{await put('rooms','r'+Date.now().toString(36),{n})}catch(e){return toast('Gagal menyimpan.')}toast('Ruang ditambahkan')},
+ async delroom(x){try{await del('rooms',x)}catch(e){return toast('Gagal menghapus.')}if(v==x)v='0';toast('Ruang dihapus')},
+ async srch(){const q=$('#aq').value.trim();try{const u=await claude.use('user');SR=(await u.search(q)).filter(h=>!h.isMe).slice(0,6).map(h=>({id:h.id,name:h.name||'Tanpa nama'}))}catch(e){return toast('Pencarian akun tidak tersedia.')}if(!SR.length)toast('Tidak ada pengguna ditemukan.')},
+ async addadm(x){try{await put('admins',x,{ts:Date.now()})}catch(e){return toast('Gagal menyimpan.')}SR=[];toast('Admin ditambahkan')},
+ async rmadm(x){try{await del('admins',x)}catch(e){return toast('Gagal mencabut.')}toast('Admin dicabut')}};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;await A[b.dataset.a](b.dataset.v);render()});
+render();
+(async()=>{
+ try{db=await claude.use('db')}catch(e){db=null}
+ if(!db){demo=true;adm=true;render();return}
+ try{const u=await claude.use('user');isEd=!!(u&&await u.canEdit());me=u?await u.id():null}catch(e){isEd=false}adm=isEd;
+ const sub=(c,fn)=>db.collection(c).onSnapshot(s=>{fn(Object.fromEntries(s.docs.map(d=>[d.id,d.data()])));adm=isEd||!!(me&&AD[me]);if(adm&&!window.dsub){window.dsub=1;db.collection('details').onSnapshot(s2=>{D=Object.fromEntries(s2.docs.map(d=>[d.id,d.data()]));rr()},()=>{})}rr()},()=>{});
+ sub('bookings',o=>B=o);sub('blocks',o=>L=o);sub('rooms',o=>R=o);sub('admins',o=>{AD=o;nm()});render();
+ async function nm(){try{const u=await claude.use('user'),p=await u.profiles(Object.keys(AD));for(const k in p)NM[k]=p[k].name||'';rr()}catch(e){}}})();
+</script>
+</body>
+</html>
